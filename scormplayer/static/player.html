@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCORM Player</title>
+<link rel="stylesheet" href="/static/player.css">
+<!-- The API adapter must be installed on this window, before any SCO loads,
+     so that a SCO walking up the frame chain finds window.API. -->
+<script src="/static/api.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <aside id="sidebar">
+    <header class="brand">
+      <div class="brand-mark">SCORM</div>
+      <div class="brand-title" id="course-title">Loading&hellip;</div>
+      <div class="brand-meta" id="course-meta"></div>
+    </header>
+
+    <div class="progress">
+      <div class="progress-bar"><span id="progress-fill"></span></div>
+      <div class="progress-label" id="progress-label">&nbsp;</div>
+    </div>
+
+    <nav id="toc" aria-label="Course contents"></nav>
+
+    <footer class="side-foot">
+      <button id="btn-report" class="ghost">Progress report</button>
+      <button id="btn-console" class="ghost">API console</button>
+      <button id="btn-reset" class="ghost danger">Reset attempts</button>
+    </footer>
+  </aside>
+
+  <main id="stage">
+    <div id="topbar">
+      <button id="btn-prev" class="nav" title="Previous">&larr;</button>
+      <div id="current-title">Select an activity</div>
+      <div id="current-status" class="pill"></div>
+      <button id="btn-next" class="nav" title="Next">&rarr;</button>
+    </div>
+
+    <div id="frame-wrap">
+      <div id="placeholder">
+        <h1>SCORM Player</h1>
+        <p>Choose an activity from the contents to launch it.</p>
+        <p class="hint">Every SCORM API call is proxied to the Python backend,
+        which owns the CMI data model. Open the API console to watch the
+        conversation live.</p>
+      </div>
+      <iframe id="sco" title="Course content" allow="fullscreen"></iframe>
+    </div>
+  </main>
+
+  <section id="panel" class="hidden">
+    <div class="panel-head">
+      <span id="panel-title">Panel</span>
+      <button id="panel-close" class="ghost">Close</button>
+    </div>
+    <div id="panel-body"></div>
+  </section>
+
+</div>
+<script src="/static/player.js"></script>
+</body>
+</html>
